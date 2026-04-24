@@ -133,11 +133,17 @@ static void enterPortalMode();
 // ── LED feedback ────────────────────────────────────────────
 
 static void ledInit() {
+#if PIN_LED >= 0
     pinMode(PIN_LED, OUTPUT);
     digitalWrite(PIN_LED, LOW);
+#endif
 }
 
 static void ledFeedback(const char *pattern) {
+#if PIN_LED < 0
+    (void)pattern;
+    return;
+#else
     if (strcmp(pattern, "ack") == 0) {
         for (int i = 0; i < 2; i++) {
             digitalWrite(PIN_LED, HIGH); delay(80);
@@ -167,6 +173,7 @@ static void ledFeedback(const char *pattern) {
     } else if (strcmp(pattern, "off") == 0) {
         digitalWrite(PIN_LED, LOW);
     }
+#endif
 }
 
 static void enterPortalMode() {

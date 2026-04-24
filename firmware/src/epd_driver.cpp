@@ -664,12 +664,16 @@ void epdSleep() {
   #include <gdeq/GxEPD2_583_GDEQ0583T31.h>
   GxEPD2_BW<GxEPD2_583_GDEQ0583T31, GxEPD2_583_GDEQ0583T31::HEIGHT / 4> display(
       GxEPD2_583_GDEQ0583T31(PIN_EPD_CS, PIN_EPD_DC, PIN_EPD_RST, PIN_EPD_BUSY));
+#elif defined(EPD_PANEL_583_600)
+    #include <epd/GxEPD2_583.h>
+    GxEPD2_BW<GxEPD2_583, GxEPD2_583::HEIGHT> display(
+            GxEPD2_583(PIN_EPD_CS, PIN_EPD_DC, PIN_EPD_RST, PIN_EPD_BUSY));
 #elif defined(EPD_PANEL_75)
   #include <epd/GxEPD2_750_T7.h>
   GxEPD2_BW<GxEPD2_750_T7, GxEPD2_750_T7::HEIGHT / 4> display(
       GxEPD2_750_T7(PIN_EPD_CS, PIN_EPD_DC, PIN_EPD_RST, PIN_EPD_BUSY));
 #else
-  #error "No EPD panel type defined. Use -DEPD_PANEL_42_SSD1683_BW, -DEPD_PANEL_42_DKE_RY683, -DEPD_PANEL_42_GDEM042F52, -DEPD_PANEL_42_GXEPD2_T81, -DEPD_PANEL_42_GXEPD2_GYE042A87, -DEPD_PANEL_42_GXEPD2_420, -DEPD_PANEL_42_GXEPD2_M01, -DEPD_PANEL_29, -DEPD_PANEL_583, or -DEPD_PANEL_75"
+    #error "No EPD panel type defined. Use -DEPD_PANEL_42_SSD1683_BW, -DEPD_PANEL_42_DKE_RY683, -DEPD_PANEL_42_GDEM042F52, -DEPD_PANEL_42_GXEPD2_T81, -DEPD_PANEL_42_GXEPD2_GYE042A87, -DEPD_PANEL_42_GXEPD2_420, -DEPD_PANEL_42_GXEPD2_M01, -DEPD_PANEL_29, -DEPD_PANEL_583, -DEPD_PANEL_583_600, or -DEPD_PANEL_75"
 #endif
 
 static bool _initialized = false;
@@ -683,13 +687,33 @@ static const uint8_t DISPLAY_ROTATION =
     1;
 #endif
 
+static void setDisplayPower(bool enabled) {
+#if PIN_PWR_EN >= 0
+    digitalWrite(PIN_PWR_EN, enabled ? HIGH : LOW);
+    if (enabled) {
+        delay(20);
+    }
+#else
+    (void)enabled;
+#endif
+}
+
 void gpioInit() {
     pinMode(PIN_CFG_BTN, INPUT_PULLUP);
-    SPI.begin(PIN_EPD_SCK, -1, PIN_EPD_MOSI, PIN_EPD_CS);
+#if PIN_PWR_EN >= 0
+    pinMode(PIN_PWR_EN, OUTPUT);
+    setDisplayPower(true);
+#endif
+#if defined(BOARD_PROFILE_ESP32_C3_EPD583)
+    SPI.begin();
+#else
+    SPI.begin(PIN_EPD_SCK, PIN_EPD_MISO, PIN_EPD_MOSI, PIN_EPD_CS);
+#endif
 }
 
 void epdInit() {
     if (!_initialized) {
+        setDisplayPower(true);
         display.epd2.selectSPI(SPI, SPISettings(EPD_GXEPD2_SPI_HZ, MSBFIRST, SPI_MODE0));
         display.init(0);
         display.setRotation(DISPLAY_ROTATION);
@@ -802,6 +826,7 @@ void epdSleep() {
 #if defined(EPD_PANEL_42_GXEPD2_GYE042A87)
     _needs_full_refresh_write = true;
 #endif
+    setDisplayPower(false);
 }
 
 #endif // EPD_PANEL_42_SSD1683_BW

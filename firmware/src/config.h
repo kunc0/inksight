@@ -5,6 +5,7 @@
 
 #if defined(BOARD_PROFILE_ESP32_C3)
 #define PIN_EPD_MOSI   6
+#define PIN_EPD_MISO   -1
 #define PIN_EPD_SCK    4
 #define PIN_EPD_CS     7
 #define PIN_EPD_DC     1
@@ -13,9 +14,26 @@
 #define PIN_BAT_ADC    0
 #define PIN_CFG_BTN    9
 #define PIN_LED        3
+#define PIN_PWR_EN     -1
+#define BATTERY_DIVIDER_RATIO 2.0f
+#define PIN_AI_CHAT_SW -1
+#elif defined(BOARD_PROFILE_ESP32_C3_EPD583)
+#define PIN_EPD_MOSI   6
+#define PIN_EPD_MISO   -1
+#define PIN_EPD_SCK    4
+#define PIN_EPD_CS     7
+#define PIN_EPD_DC     2
+#define PIN_EPD_RST    8
+#define PIN_EPD_BUSY   10
+#define PIN_BAT_ADC    0
+#define PIN_CFG_BTN    9
+#define PIN_LED        -1
+#define PIN_PWR_EN     1
+#define BATTERY_DIVIDER_RATIO 3.0f
 #define PIN_AI_CHAT_SW -1
 #elif defined(BOARD_PROFILE_ESP32_WROOM32E)
 #define PIN_EPD_MOSI   14
+#define PIN_EPD_MISO   -1
 #define PIN_EPD_SCK    13
 #define PIN_EPD_CS     15
 #define PIN_EPD_DC     27
@@ -24,6 +42,8 @@
 #define PIN_BAT_ADC    35
 #define PIN_CFG_BTN    0
 #define PIN_LED        2
+#define PIN_PWR_EN     -1
+#define BATTERY_DIVIDER_RATIO 2.0f
 #define PIN_AI_CHAT_SW 23
 #else
 #error "Unsupported board profile"
@@ -35,7 +55,7 @@
 // Supported configurations:
 //   4.2"  (400x300) - default
 //   2.9"  (296x128)
-//   5.83" (648x480)
+//   5.83" (648x480 / 600x448)
 //   7.5"  (800x480)
 #ifndef EPD_WIDTH
 #define EPD_WIDTH  400

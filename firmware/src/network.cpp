@@ -130,10 +130,16 @@ bool connectWiFi() {
 float readBatteryVoltage() {
     const int SAMPLES = 16;
     const int DISCARD = 2;  // Discard highest and lowest outliers
-    int readings[SAMPLES];
+    uint32_t readings[SAMPLES];
+
+#if PIN_PWR_EN >= 0
+    pinMode(PIN_PWR_EN, OUTPUT);
+    digitalWrite(PIN_PWR_EN, HIGH);
+    delay(10);
+#endif
 
     for (int i = 0; i < SAMPLES; i++) {
-        readings[i] = analogRead(PIN_BAT_ADC);
+        readings[i] = analogReadMilliVolts(PIN_BAT_ADC);
         delayMicroseconds(100);
     }
 
@@ -141,18 +147,18 @@ float readBatteryVoltage() {
     for (int i = 0; i < SAMPLES - 1; i++)
         for (int j = i + 1; j < SAMPLES; j++)
             if (readings[i] > readings[j]) {
-                int tmp = readings[i];
+                uint32_t tmp = readings[i];
                 readings[i] = readings[j];
                 readings[j] = tmp;
             }
 
     // Average middle readings (discard DISCARD highest and lowest)
-    long sum = 0;
+    uint32_t sum = 0;
     for (int i = DISCARD; i < SAMPLES - DISCARD; i++)
         sum += readings[i];
 
-    float avgRaw = (float)sum / (SAMPLES - 2 * DISCARD);
-    return avgRaw * (3.3f / 4095.0f) * 2.0f;
+    float avgPinMv = (float)sum / (SAMPLES - 2 * DISCARD);
+    return (avgPinMv * BATTERY_DIVIDER_RATIO) / 1000.0f;
 }
 
 // ── Stream helper ───────────────────────────────────────────
