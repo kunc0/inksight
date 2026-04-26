@@ -86,6 +86,32 @@
       },
       "footer": { "label": "ROAST", "attribution_template": "— InkSight AI", "height": 18, "line_width": 2 }
     },
+    "600x448": {
+        "component_theme": {
+          "body_font_size": 26
+        },
+        "body": {
+          "type": "column",
+          "padding_x": 28,
+          "justify": "center",
+          "children": [
+            {
+              "type": "box",
+              "padding_x": 44,
+              "children": [
+                {
+                  "type": "text",
+                  "field": "quote",
+                  "font": "noto_serif_bold",
+                  "font_size": 26,
+                  "align": "center",
+                  "max_lines": 4
+                }
+              ]
+            }
+          ]
+        }
+    },
     "800x480": {
       "component_theme": {
         "body_font_size": 26

@@ -83,6 +83,27 @@
       },
       "footer": { "label": "BIAS", "attribution_template": "— Know Thyself", "height": 18 }
     },
+    "600x448": {
+        "preset_props": {
+          "padding_x": 18,
+          "padding_y": 14,
+          "gap": 10,
+          "title_font_size": 26,
+          "subtitle_font_size": 15,
+          "separator_width": 100,
+          "definition_font_size": 20,
+          "definition_max_lines": 3,
+          "example_font_size": 16,
+          "example_max_lines": 4,
+          "example_inset_x": 56,
+          "antidote_divider_margin_x": 60,
+          "antidote_label_font_size": 16,
+          "antidote_label_margin_x": 40,
+          "antidote_font_size": 16,
+          "antidote_max_lines": 3,
+          "antidote_inset_x": 56
+        }
+    },
     "800x480": {
       "preset_props": {
         "padding_x": 18,

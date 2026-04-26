@@ -63,6 +63,21 @@
       },
       "footer": { "label": "?", "attribution_template": "— Take a Moment", "dashed": true, "height": 18 }
     },
+    "600x448": {
+        "preset_props": {
+          "padding_x": 28,
+          "padding_y": 16,
+          "gap": 12,
+          "meta_font_size": 14,
+          "separator_width": 90,
+          "hero_inset_x": 112,
+          "hero_font_size": 28,
+          "hero_max_lines": 3,
+          "note_font_size": 14,
+          "note_max_lines": 2,
+          "note_divider_margin_x": 80
+        }
+    },
     "800x480": {
       "preset_props": {
         "padding_x": 28,

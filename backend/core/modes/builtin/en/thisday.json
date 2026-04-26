@@ -106,6 +106,33 @@
         "height": 18
       }
     },
+    "600x448": {
+        "preset_props": {
+          "padding_x": 28,
+          "padding_y": 14,
+          "justify": "center",
+          "gap": 12,
+          "meta_field": "years_ago",
+          "meta_font_size": 16,
+          "hero_field": "year",
+          "hero_font_size": 60,
+          "separator_width": 100,
+          "title_field": "event_title",
+          "title_font": "noto_serif_bold",
+          "title_font_size": 24,
+          "title_max_lines": 2,
+          "body_field": "event_desc",
+          "body_font": "noto_serif_regular",
+          "body_font_size": 19,
+          "body_inset_x": 48,
+          "body_max_lines": 5,
+          "divider_inset_x": 60,
+          "footer_field": "significance",
+          "footer_font": "noto_serif_light",
+          "footer_font_size": 16,
+          "footer_max_lines": 3
+        }
+    },
     "800x480": {
       "preset_props": {
         "padding_x": 28,

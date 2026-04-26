@@ -119,6 +119,18 @@
         "height": 18
       }
     },
+    "600x448": {
+        "preset_props": {
+          "top_gap": 22,
+          "gap": 10,
+          "event_gap": 8,
+          "event_name_font_size": 20,
+          "event_date_font_size": 16,
+          "divider_width": 100,
+          "days_font_size": 80,
+          "days_label_font_size": 18
+        }
+    },
     "800x480": {
       "preset_props": {
         "top_gap": 22,

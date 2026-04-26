@@ -105,6 +105,34 @@
       },
       "footer": { "label": "DAILY", "height": 20 }
     },
+    "600x448": {
+        "preset_props": {
+          "padding_x": 28,
+          "justify": "center",
+          "min_height": 280,
+          "row_gap": 14,
+          "panel_width": 185,
+          "panel_padding_x": 12,
+          "panel_gap": 6,
+          "year_font_size": 14,
+          "day_font_size": 80,
+          "month_font_size": 18,
+          "weekday_font_size": 16,
+          "progress_width": 130,
+          "season_font_size": 13,
+          "content_padding_x": 8,
+          "quote_font_size": 20,
+          "author_template": "— {author}",
+          "author_font_size": 14,
+          "book_title_font_size": 18,
+          "book_author_template": "{book_author}",
+          "book_author_font_size": 14,
+          "book_desc_font_size": 14,
+          "tip_font_size": 14,
+          "tip_max_lines": 3,
+          "divider_margin_x": 8
+        }
+    },
     "648x480": {
       "preset_props": {
         "padding_x": 28,

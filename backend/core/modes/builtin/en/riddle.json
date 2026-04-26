@@ -86,6 +86,20 @@
         "height": 18
       }
     },
+    "600x448": {
+        "preset_props": {
+          "top_gap": 16,
+          "gap": 14,
+          "meta_font_size": 15,
+          "separator_width": 90,
+          "question_inset_x": 70,
+          "question_font_size": 26,
+          "question_max_lines": 4,
+          "hint_font_size": 15,
+          "answer_divider_margin_x": 90,
+          "answer_font_size": 18
+        }
+    },
     "800x480": {
       "preset_props": {
         "top_gap": 16,

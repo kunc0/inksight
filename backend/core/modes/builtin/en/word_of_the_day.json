@@ -105,6 +105,17 @@
         "height": 18
       }
     },
+    "600x448": {
+        "preset_props": {
+          "padding_x": 28,
+          "gap": 12,
+          "word_inset_x": 40,
+          "word_font_size": 72,
+          "phonetic_font_size": 16,
+          "definition_font_size": 22,
+          "example_font_size": 16
+        }
+    },
     "800x480": {
       "preset_props": {
         "padding_x": 28,

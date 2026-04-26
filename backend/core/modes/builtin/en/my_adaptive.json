@@ -44,6 +44,22 @@
         }
       ]
     },
+    "600x448": {
+        "body": [
+          {
+            "type": "image",
+            "field": "image_url",
+            "width": 648,
+            "height": 375,
+            "x": 0,
+            "y": 57,
+            "fit": "cover",
+            "align_x": "center",
+            "align_y": "center",
+            "margin_bottom": 0
+          }
+        ]
+    },
     "648x480": {
       "body": [
         {

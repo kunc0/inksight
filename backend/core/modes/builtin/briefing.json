@@ -131,6 +131,23 @@
       },
       "footer": { "label": "BRIEFING", "height": 18 }
     },
+    "600x448": {
+        "component_theme": {
+          "body_font_size": 16,
+          "body_line_gap": 8,
+          "section_title_font_size": 18,
+          "section_icon_size": 18,
+          "section_icon_gap": 24,
+          "section_title_gap": 10,
+          "section_content_indent": 56,
+          "section_content_gap": 6
+        },
+        "preset_props": {
+          "padding_x": 28,
+          "padding_y": 10,
+          "gap": 14
+        }
+    },
     "800x480": {
       "component_theme": {
         "body_font_size": 16,

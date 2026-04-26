@@ -77,6 +77,34 @@
       ],
       "footer": { "label": "AI_CHAT", "height": 18 }
     },
+    "600x448": {
+        "body": [
+          {
+            "type": "centered_text",
+            "field": "title",
+            "font_name": "NotoSerifSC-Regular.ttf",
+            "font_size": 34,
+            "y": 140,
+            "max_width_ratio": 0.76
+          },
+          {
+            "type": "centered_text",
+            "field": "hint",
+            "font_name": "NotoSerifSC-Light.ttf",
+            "font_size": 20,
+            "y": 230,
+            "max_width_ratio": 0.8
+          },
+          {
+            "type": "centered_text",
+            "field": "tip",
+            "font_name": "NotoSerifSC-Light.ttf",
+            "font_size": 16,
+            "y": 292,
+            "max_width_ratio": 0.82
+          }
+        ]
+    },
     "800x480": {
       "body": [
         {

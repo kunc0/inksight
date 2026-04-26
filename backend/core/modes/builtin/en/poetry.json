@@ -132,6 +132,19 @@
         "height": 18
       }
     },
+    "600x448": {
+        "preset_props": {
+          "top_gap": 22,
+          "gap": 10,
+          "title_font_size": 22,
+          "author_font_size": 16,
+          "separator_width": 90,
+          "lines_inset_x": 50,
+          "lines_font_size": 18,
+          "lines_gap": 10,
+          "note_font_size": 14
+        }
+    },
     "800x480": {
       "preset_props": {
         "top_gap": 22,

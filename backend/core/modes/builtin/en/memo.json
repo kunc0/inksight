@@ -49,6 +49,14 @@
       },
       "footer": {"label": "MEMO", "height": 18}
     },
+    "600x448": {
+        "preset_props": {
+          "padding_x": 28,
+          "quote_inset_x": 72,
+          "quote_font_size": 26,
+          "quote_max_lines": 4
+        }
+    },
     "800x480": {
       "preset_props": {
         "padding_x": 28,

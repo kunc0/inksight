@@ -69,6 +69,22 @@
       },
       "footer": { "label": "CHALLENGE", "attribution_template": "— Just Do It", "height": 18 }
     },
+    "600x448": {
+        "preset_props": {
+          "padding_x": 28,
+          "padding_y": 14,
+          "gap": 12,
+          "title_font_size": 20,
+          "meta_font_size": 15,
+          "separator_width": 90,
+          "hero_inset_x": 112,
+          "hero_font_size": 26,
+          "hero_max_lines": 3,
+          "note_font_size": 16,
+          "note_max_lines": 3,
+          "note_divider_margin_x": 80
+        }
+    },
     "800x480": {
       "preset_props": {
         "padding_x": 28,

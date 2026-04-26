@@ -227,6 +227,21 @@
         "height": 20
       }
     },
+    "600x448": {
+        "preset_props": {
+          "top_gap": 20,
+          "title_font_size": 22,
+          "duration_font_size": 18,
+          "header_divider_margin_x": 40,
+          "section_title_font_size": 18,
+          "section_content_indent": 40,
+          "exercise_gap": 8,
+          "exercise_font_size": 17,
+          "exercise_reps_font_size": 17,
+          "tip_divider_margin_x": 40,
+          "tip_font_size": 16
+        }
+    },
     "648x480": {
       "preset_props": {
         "top_gap": 20,

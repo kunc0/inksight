@@ -87,6 +87,20 @@
         "height": 18
       }
     },
+    "600x448": {
+        "preset_props": {
+          "padding_x": 56,
+          "padding_y": 18,
+          "gap": 14,
+          "greeting_font_size": 18,
+          "body_font_size": 19,
+          "body_max_lines": 8,
+          "closing_font_size": 18,
+          "separator_width": 60,
+          "postscript_font_size": 14,
+          "postscript_max_lines": 2
+        }
+    },
     "800x480": {
       "preset_props": {
         "padding_x": 56,
